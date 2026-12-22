@@ -22,7 +22,7 @@ function navPosition() {
   let current = 0;
   const line = Math.max(122, innerHeight * .28);
   sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) current = i; });
-  if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 3) current = 2;
+  if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 3) current = sections.length - 1;
   navLinks.forEach((a, i) => {
     if (i === current) a.setAttribute("aria-current", "location");
     else a.removeAttribute("aria-current");
@@ -45,10 +45,11 @@ document.addEventListener("keydown", e => {
 });
 let noticeTimer;
 $("copyLink").onclick = async () => {
-  const url = document.querySelector('link[rel="canonical"]').href;
+  const onPlans = document.querySelector('nav a[aria-current]')?.hash === "#plantas";
+  const url = document.querySelector('link[rel="canonical"]').href + (onPlans ? "#plantas" : "");
   try {
     await navigator.clipboard.writeText(url);
-    $("notice").textContent = "Link do passeio copiado";
+    $("notice").textContent = onPlans ? "Link das plantas copiado" : "Link do passeio copiado";
     $("notice").hidden = false;
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => $("notice").hidden = true, 2350);

@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casa SV · Passeio, fotos e decisões do projeto</title>
-<meta name="description" content="Conheça a Casa SV em um passeio 3D pelo sobrado em lote de 12 × 30 m. Explore os 25 capítulos do vídeo, a galeria e as decisões do projeto.">
+<title>Casa SV · Passeio, galeria e plantas baixas</title>
+<meta name="description" content="Conheça a Casa SV em um passeio 3D pelo sobrado em lote de 12 × 30 m. Veja a galeria, as plantas dos dois pavimentos e as decisões do projeto.">
 <meta name="theme-color" content="#f3f5ed">
 <link rel="canonical" href="https://venicyuspaz.github.io/casa-sv/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://venicyuspaz.github.io/casa-sv/">
-<meta property="og:title" content="Casa SV · Passeio, fotos e decisões do projeto">
+<meta property="og:title" content="Casa SV · Passeio, galeria e plantas baixas">
 <meta property="og:description" content="Veja os dois pavimentos em 1 min 55 s e conheça as escolhas por trás de cada ambiente.">
 <meta property="og:image" content="https://venicyuspaz.github.io/casa-sv/fotos/fachada.webp">
 <meta property="og:image:alt" content="Fachada da Casa SV vista da rua">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca.svg" type="image/svg+xml">
 <link rel="preload" href="fotos/fachada.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=malha-1">
+<link rel="stylesheet" href="estilo.css?v=plantas-1">
 <script defer src="projeto.js"></script>
-<script defer src="passeio.js"></script>
+<script defer src="passeio.js?v=plantas-1"></script>
+<script defer src="plantas.js"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
@@ -37,6 +38,8 @@
   <symbol id="i-silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
 </svg>
 <header class="site-head">
   <div class="wrap mast">
@@ -44,6 +47,7 @@
     <nav aria-label="Seções do projeto">
       <a href="#passeio" aria-current="location">Passeio</a>
       <a href="#galeria">Galeria</a>
+      <a href="#plantas">Plantas</a>
       <a href="#decisoes">Decisões<span> do projeto</span></a>
     </nav>
     <div class="actions">
@@ -107,6 +111,49 @@
     <div id="filters" class="filters" role="group" aria-label="Filtrar fotos" hidden></div>
     <div id="photos" class="photos"></div>
   </section>
+  <section id="plantas" aria-labelledby="plan-title">
+    <div class="section-head">
+      <h2 id="plan-title">Plantas baixas</h2>
+      <a class="pdf-link" href="plantas/Casa-SV-G3-Plantas.pdf" download>
+        <svg aria-hidden="true"><use href="#i-download"/></svg>Baixar PDF<span> · 12,5 MB</span>
+      </a>
+    </div>
+    <div class="floor-switch" role="group" aria-label="Pavimento">
+      <button data-floor="0" aria-pressed="true">Térreo</button>
+      <button data-floor="1" aria-pressed="false">Superior</button>
+    </div>
+    <div class="plans" data-level="0">
+      <div class="sheets">
+        <a class="sheet ground" href="plantas/terreo.jpg" aria-label="Ampliar planta do térreo" aria-haspopup="dialog">
+          <img src="plantas/terreo.webp" alt="Planta do lote de 12 × 30 m com entrada e garagem na frente, sala e cozinha integradas, quintal e área gourmet nos fundos." width="2048" height="4677" loading="lazy">
+          <span class="expand"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+        </a>
+        <a class="sheet upper" href="plantas/superior.jpg" aria-label="Ampliar planta do pavimento superior" aria-haspopup="dialog">
+          <img src="plantas/superior.webp" alt="Planta das três suítes. A do casal fica na frente, junto à sacada. As suítes Jardim e Terracota ficam nos fundos." width="2560" height="3708" loading="lazy">
+          <span class="expand"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+        </a>
+      </div>
+      <div class="floor-info">
+        <article class="ground">
+          <h3>Térreo</h3>
+          <p>Da entrada pelo jardim até a mesa para oito nos fundos, o caminho passa pela sala e pela cozinha com ilha.</p>
+          <button data-chapter="2" aria-label="Ver térreo no vídeo a partir de 00:16">
+            <img loading="lazy" src="fotos/capas/cozinha.webp" alt="" width="640" height="360">
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Ver no vídeo · 00:16</span>
+          </button>
+        </article>
+        <article class="upper">
+          <h3>Pavimento superior</h3>
+          <p>A suíte do casal se abre para a sacada. Do outro lado do hall, as suítes Jardim e Terracota têm bancadas de estudo.</p>
+          <button data-chapter="15" aria-label="Ver pavimento superior no vídeo a partir de 01:17">
+            <img loading="lazy" src="fotos/capas/jardim-quarto.webp" alt="" width="640" height="360">
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Ver no vídeo · 01:17</span>
+          </button>
+        </article>
+      </div>
+    </div>
+    <p class="plan-note">Estudo preliminar com medidas aproximadas. O PDF traz as duas plantas para impressão em A3.</p>
+  </section>
   <section id="decisoes" aria-labelledby="choice-title">
     <div class="section-head"><h2 id="choice-title">Decisões do projeto</h2></div>
     <div class="dec-grid">
@@ -137,6 +184,27 @@
   <div class="photo-info">
     <div><h2 id="photoTitle"></h2><p id="caption"></p></div>
     <button id="watchPhoto"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button>
+  </div>
+</dialog>
+<dialog id="planViewer" aria-label="Plantas baixas ampliadas">
+  <div class="plan-tools">
+    <div class="floor-switch" role="group" aria-label="Pavimento ampliado">
+      <button data-floor="0" aria-pressed="true">Térreo</button>
+      <button data-floor="1" aria-pressed="false">Superior</button>
+    </div>
+    <button class="circle" id="closePlan" aria-label="Fechar planta" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="planStage" tabindex="0" aria-label="Planta ampliada. Use os botões de zoom e arraste a imagem para navegar.">
+    <img id="planImage" draggable="false" alt="">
+  </div>
+  <div class="plan-foot">
+    <div class="zoom-tools">
+      <button class="circle" id="zoomOut" aria-label="Reduzir"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <output id="zoomLevel" aria-label="Ampliação"></output>
+      <button class="circle" id="zoomIn" aria-label="Ampliar"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button class="circle" id="fitPlan" title="Enquadrar planta" aria-label="Enquadrar planta"><svg aria-hidden="true"><use href="#i-fit"/></svg></button>
+    </div>
+    <a class="plan-image-link" href="plantas/terreo.jpg" download aria-label="Baixar imagem da planta"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Baixar imagem</span></a>
   </div>
 </dialog>
 <div role="status" id="notice" hidden></div>
