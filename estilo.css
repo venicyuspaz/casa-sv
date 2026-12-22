@@ -1,7 +1,9 @@
 /* Casa SV */
 :root{
-  --paper:#faf9f5;--ink:#1d3029;--pine:#24493b;--text:#55615a;
-  --line:#d7dcd2;--accent:#935431;--wash:#e3ebe2;
+  --paper:#f3f5ed;--ink:#192f27;--pine:#24493b;--text:#46574f;
+  --line:#bccbbf;--accent:#834724;--wash:#d2e2d6;
+  --pitch:14px;
+  --dots:radial-gradient(circle, rgb(47 90 73 / 16%) .7px, transparent 1.18px);
   --side:clamp(20px,3.65vw,88px);--gutter:clamp(24px,2.45vw,50px);
   --head:clamp(72px,5.65vw,94px);--pad:clamp(20px,1.94vw,38px);
   --heading:clamp(27px,2.03vw,36px);
@@ -10,6 +12,20 @@
 }
 *{box-sizing:border-box}
 body,p,h1,h2,h3,figure,button{margin:0}
+/* Malha de pontos em escala de tela, independente da altura da galeria. */
+body{
+  min-height:100vh;
+  background:
+    var(--dots) 0 0 / var(--pitch) var(--pitch),
+    radial-gradient(ellipse 85% 860px at 0 0,#dbe9df,transparent),
+    linear-gradient(100deg,#eef1e7,#f7f3e9 50%,#e6eee6);
+}
+@media(max-width:740px){
+  :root{--pitch:12px;--dots:radial-gradient(circle, rgb(47 90 73 / 13%) .65px, transparent 1.12px)}
+}
+@media (prefers-contrast:more), (forced-colors:active), print{
+  body{background:var(--paper)}
+}
 h2,h3,.brand,#cover strong{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.038em;line-height:1.13;font-weight:400}
 h2{font-size:var(--heading)}
 button,summary,a{display:inline-flex;gap:8px;align-items:center;font:inherit;text-decoration:none;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -79,7 +95,7 @@ video,#cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain
 #note,.photo-info p,#choices p{font-size:clamp(14px,1.04vw,18px);line-height:1.52;color:var(--text)}
 #note{margin-top:6px;text-wrap:balance;min-height:3.04em;max-width:86ch}
 .arrows{gap:9px}
-.circle{width:clamp(37px,2.72vw,46px);border:1px solid #c8d0c6;border-radius:100%;transition:background .18s,color .18s}
+.circle{width:clamp(37px,2.72vw,46px);border:1px solid #a9bbad;border-radius:100%;transition:background .18s,color .18s}
 .circle svg{width:47%;height:47%}
 .circle:not(:disabled):hover{background:var(--pine);color:white;border-color:var(--pine)}
 /* Índice de capítulos */
@@ -96,7 +112,7 @@ aside .section-head{padding:2px 0 14px}
 .list button{display:flex;width:100%;gap:clamp(11px,1vw,20px);padding:8px 12px 8px 9px;text-align:left;min-height:58px;border-radius:9px;font-weight:500;line-height:1.3;font-size:clamp(14px,1.02vw,18px)}
 .list button+button{margin-top:4px}
 .list button:focus-visible,.shot:focus-visible{outline-offset:-3px}
-.list button:not([aria-current=true]):hover{background:#eeefe9;color:var(--pine)}
+.list button:not([aria-current=true]):hover{background:#e0e9dc;color:var(--pine)}
 .list button[aria-current=true]{background:var(--wash);color:var(--pine);font-weight:650}
 .thumb{width:clamp(68px,5.86vw,108px);aspect-ratio:16/10;position:relative;flex:none;border-radius:5px;overflow:hidden}
 .thumb img{height:100%;width:100%}
