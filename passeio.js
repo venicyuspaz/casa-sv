@@ -48,15 +48,17 @@ document.addEventListener("keydown", e => {
 });
 let noticeTimer;
 $("copyLink").onclick = async () => {
-  const onPlans = document.querySelector('nav a[aria-current]')?.hash === "#plantas";
-  const url = document.querySelector('link[rel="canonical"]').href + (onPlans ? "#plantas" : "");
+  const section = document.querySelector('nav a[aria-current]')?.hash;
+  const [suffix, label] = section === "#versoes" ? [$("versoes").dataset.share, "das versões"] :
+    section === "#plantas" ? ["#plantas", "das plantas"] : ["", "do passeio"];
+  const url = document.querySelector('link[rel="canonical"]').href + suffix;
   try {
     await navigator.clipboard.writeText(url);
-    $("notice").textContent = onPlans ? "Link das plantas copiado" : "Link do passeio copiado";
+    $("notice").textContent = "Link " + label + " copiado";
     $("notice").hidden = false;
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => $("notice").hidden = true, 2350);
-  } catch { window.prompt("Copie o link do passeio",url); }
+  } catch { window.prompt("Copie o link " + label,url); }
 };
 
 // Vídeo, seleção por capítulo e atalhos.
