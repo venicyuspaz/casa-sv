@@ -8,7 +8,10 @@ const phone = matchMedia("(max-width: 740px)");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const icon = name => '<svg aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 const two = value => String(value).padStart(2, "0");
-const stamp = sec => two(Math.floor(sec/60)) + ":" + two(sec%60);
+const stamp = sec => {
+  const seconds = Math.round(sec);
+  return two(Math.floor(seconds/60)) + ":" + two(seconds%60);
+};
 const full = slug => "fotos/" + slug + ".webp";
 const small = slug => "fotos/capas/" + slug + ".webp";
 const media = slug => small(slug) + " 640w, " + full(slug) + " 1920w";
