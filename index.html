@@ -17,11 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="marca.svg" type="image/svg+xml">
 <link rel="preload" href="fotos/fachada.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=versoes-1">
+<link rel="stylesheet" href="estilo.css?v=seletor-1">
 <script defer src="projeto.js?v=curvas-1"></script>
-<script defer src="passeio.js?v=versoes-1"></script>
+<script defer src="passeio.js?v=seletor-1"></script>
 <script defer src="plantas.js"></script>
-<script defer src="versoes.js?v=1"></script>
+<script defer src="versoes.js?v=2"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
@@ -44,18 +44,24 @@
 </svg>
 <header class="site-head">
   <div class="wrap mast">
-    <a class="brand" href="#passeio" aria-label="Casa SV, início"><img src="marca.svg" width="46" height="37" alt="">Casa SV</a>
+    <div class="identity">
+      <a class="brand" href="#passeio" aria-label="Casa SV, início"><img src="marca.svg" width="46" height="37" alt="">Casa SV</a>
+      <label class="version-picker">
+        <span class="sr">Versão do projeto</span>
+        <select id="version" autocomplete="off"></select>
+        <svg aria-hidden="true"><use href="#i-down"/></svg>
+      </label>
+    </div>
     <nav aria-label="Seções do projeto">
       <a href="#passeio" aria-current="location">Passeio</a>
       <a href="#galeria">Galeria</a>
       <a href="#plantas">Plantas</a>
       <a href="#decisoes">Decisões<span> do projeto</span></a>
-      <a href="#versoes">Versões</a>
     </nav>
     <div class="actions">
       <button id="copyLink" class="copy" title="Copiar link" aria-label="Copiar link"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Copiar link</span></button>
       <details id="download">
-        <summary><svg aria-hidden="true"><use href="#i-download"/></svg><span>Baixar<span class="suffix"> filme</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <summary aria-label="Baixar filme"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Baixar<span class="suffix"> filme</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
         <div class="downloads">
           <a href="Casa-SV-G3.mp4?v=curvas-1" download><svg aria-hidden="true"><use href="#i-sound"/></svg><span>Com trilha<small>Full HD · MP4 · 97,2 MB</small></span><svg aria-hidden="true"><use href="#i-download"/></svg></a>
           <a href="Casa-SV-G3-Sem-Trilha.mp4?v=curvas-1" download><svg aria-hidden="true"><use href="#i-silent"/></svg><span>Sem trilha<small>Full HD · MP4 · 95,6 MB</small></span><svg aria-hidden="true"><use href="#i-download"/></svg></a>
@@ -74,7 +80,7 @@
           <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
           <span class="cover-copy"><strong>Passeio completo</strong><small>02:15 <b>·</b> FULL HD</small></span>
         </button>
-        <div class="format" aria-hidden="true">Sobrado <i></i> 12 × 30 m <i></i> <span data-current></span></div>
+        <div class="format" aria-hidden="true">Sobrado <i></i> 12 × 30 m</div>
       </div>
       <p id="err" role="alert" hidden>Não foi possível abrir o vídeo. <button id="retry">Tentar novamente</button></p>
       <div class="now">
@@ -170,45 +176,8 @@
       <div id="choices"></div>
     </div>
   </section>
-  <section id="versoes" aria-labelledby="version-title">
-    <div class="section-head">
-      <div>
-        <h2 id="version-title">Versões do projeto</h2>
-        <p>Compare as mudanças de espaço, uso e circulação no térreo.</p>
-      </div>
-      <div class="use-switch" role="group" aria-label="Uso do quarto">
-        <button aria-pressed="true">Dia a dia</button>
-        <button aria-pressed="false">Com visitas</button>
-      </div>
-    </div>
-    <div class="version-switch" role="group" aria-label="Versão do térreo"></div>
-    <div id="versionGrid"></div>
-    <div class="version-note">
-      <p>O passeio e as plantas mostram a <strong data-current></strong>. Ajustes de mobiliário, acabamento e vídeo ficam na mesma versão.</p>
-      <a href="#plantas" class="text-button">Ver plantas da <span data-current></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </section>
 </main>
 <footer class="wrap"><span>Casa SV &nbsp; / &nbsp; <span data-current></span></span><p>Estudo arquitetônico em 3D. As medidas e a vizinhança são ilustrativas.</p><a href="#passeio">Voltar ao início <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></footer>
-<dialog id="versionViewer" aria-labelledby="versionName">
-  <div class="version-bar">
-    <div class="version-switch" role="group" aria-label="Versão ampliada"></div>
-    <button id="closeVersion" class="circle" aria-label="Fechar comparação" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-  </div>
-  <div id="versionStage">
-    <button id="versionZoom" aria-pressed="false" aria-label="Ampliar detalhe">
-      <img id="versionImage" alt="" draggable="false">
-      <span class="expand"><svg aria-hidden="true"><use href="#i-plus"/></svg></span>
-    </button>
-  </div>
-  <div class="version-bar">
-    <h3 id="versionName" aria-live="polite"></h3>
-    <div class="use-switch" role="group" aria-label="Uso do quarto ampliado">
-      <button aria-pressed="true">Dia a dia</button>
-      <button aria-pressed="false">Com visitas</button>
-    </div>
-  </div>
-</dialog>
 <dialog id="viewer" aria-labelledby="photoTitle">
   <div class="viewer-bar">
     <span id="photoNumber"></span>

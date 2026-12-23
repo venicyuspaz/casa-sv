@@ -48,10 +48,9 @@ document.addEventListener("keydown", e => {
 });
 let noticeTimer;
 $("copyLink").onclick = async () => {
-  const section = document.querySelector('nav a[aria-current]')?.hash;
-  const [suffix, label] = section === "#versoes" ? [$("versoes").dataset.share, "das versões"] :
-    section === "#plantas" ? ["#plantas", "das plantas"] : ["", "do passeio"];
-  const url = document.querySelector('link[rel="canonical"]').href + suffix;
+  const onPlans = document.querySelector('nav a[aria-current]')?.hash === "#plantas";
+  const label = onPlans ? "das plantas" : "do passeio";
+  const url = document.querySelector('link[rel="canonical"]').href + (onPlans ? "#plantas" : "");
   try {
     await navigator.clipboard.writeText(url);
     $("notice").textContent = "Link " + label + " copiado";

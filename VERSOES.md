@@ -1,25 +1,15 @@
 # Versões da Casa SV
 
-[Comparar as plantas do térreo](https://venicyuspaz.github.io/casa-sv/#versoes)
+O [site da Casa SV](https://venicyuspaz.github.io/casa-sv/) abre a versão mais recente, identificada por **Latest** no seletor do cabeçalho. A G3 é a primeira versão do sobrado completo. Os estudos de térreo anteriores ficam fora do seletor.
 
-Uma nova versão registra uma mudança importante de área, distribuição, função dos ambientes ou circulação. Por exemplo, transformar um quarto em escritório, ampliar a cozinha ou mudar o acesso à escada. Móveis, materiais, iluminação, câmeras, edição do filme e ajustes do site continuam na versão vigente.
+Uma mudança importante na área, no uso de um cômodo, na distribuição ou na circulação abre uma nova versão. Ajustes de mobiliário, materiais, iluminação, câmera, vídeo e interface continuam na versão vigente.
 
-| Etapa | Mudança | Alcance |
-| --- | --- | --- |
-| G | Leitura integrada ao estar e espaço para visitas | Estudo do térreo |
-| G2 | Quarto e banheiro menores, brinquedoteca com sofá-cama | Estudo do térreo |
-| G3 | Lavanderia ampliada com depósito no lugar da segunda mesa | Sobrado com os dois pavimentos, plantas e passeio |
+## Como publicar a próxima versão
 
-As vistas da comparação vêm dos estudos de distribuição. O modo **Com visitas** mostra o mesmo ambiente preparado para dormir. As plantas completas e o passeio são da versão atual.
+1. Antes de editar a planta, arquivar a versão atual do site em `versoes/g3/`, incluindo passeio, galeria, plantas, decisões e downloads. Usar o estado atual da G3 com o seletor. Deixar as versões anteriores intactas.
+2. Na página arquivada, apontar o script compartilhado para `../../versoes.js` e ajustar os endereços públicos da página e da imagem de capa para a pasta da G3. Os demais arquivos são relativos à própria página.
+3. Atualizar o projeto na raiz. Acrescentar o novo identificador ao final de `versions` em `versoes.js`. Por exemplo, com `["G3", "G4"]`, a raiz abre a G4 e o seletor oferece a G3 em `versoes/g3/`. Só a última recebe **Latest**.
+4. Testar a ida e a volta no mesmo ambiente do site, os links compartilhados e os arquivos de cada versão. Publicar o arquivo da versão anterior e a nova versão juntos.
+5. Marcar o commit de referência com uma tag anotada, como `planta-g4`, e guardar o modelo editável em separado. Alterações pequenas seguem como commits normais.
 
-## Registrar a próxima mudança de planta
-
-1. Descrever o que mudou em relação à versão anterior e o motivo. A próxima etapa depois da G3 será a G4.
-2. Acrescentar as vistas em `versoes/`, preservando as anteriores. Usar o mesmo enquadramento da área comparada e a proporção 5:4. Para G4, os nomes são `g4.webp` e `g4-visitas.webp`. Se a mudança for em outra área, incluir a comparação correspondente.
-3. Adicionar a etapa ao fim de `stages` em `versoes.js`. A última etapa define a versão atual. Conferir se as plantas, o PDF, o vídeo, a galeria e as decisões identificam a versão a que pertencem.
-4. Validar a comparação no computador e no celular. Conferir os acessos e a circulação no modelo. Guardar o arquivo editável em separado.
-5. Marcar o commit de referência com uma tag anotada, como `planta-g4`. Manter as tags anteriores no commit original. Os ajustes de detalhe seguem como commits normais.
-
-## Recuperar a referência
-
-A tag [planta-g3](https://github.com/venicyuspaz/casa-sv/tree/planta-g3) preserva o site, o passeio e as plantas no início do registro. Para obter uma cópia local independente, use `git archive --format=zip --output=Casa-SV-G3.zip planta-g3`. G e G2 são estudos anteriores ao site e aparecem nas vistas comparativas.
+A tag [planta-g3](https://github.com/venicyuspaz/casa-sv/tree/planta-g3) preserva o marco original da planta. O seletor entrou depois, ainda na G3.
